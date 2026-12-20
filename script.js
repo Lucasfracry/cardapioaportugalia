@@ -1,0 +1,542 @@
+// =========================================
+// CONFIGURAÇÕES - ADEGA PORTUGALIA
+// =========================================
+const STORE_NAME = "Adega Portugalia";
+const WHATSAPP_NUMBER = "5511977477557";
+
+// =========================================
+// DEFINIÇÃO DAS ABAS (NAVEGAÇÃO)
+// =========================================
+const TABS = [
+  "Todos",
+  "Combos",
+  "Doses",
+  "Cervejas",
+  "Vinhos & Espumantes",
+  "Narguilé",
+  "Tabacaria",
+  "Outros"
+];
+
+// =========================================
+// CATÁLOGO COMPLETO ORGANIZADO POR SEÇÕES
+// =========================================
+const CATALOG = [
+  // ---------- COMBOS ----------
+  {
+    tab: "Combos",
+    section: "Combo de Whisky",
+    items: [
+      { id: "cw1", name: "White Horse + Vibe 2L", price: 140.0 },
+      { id: "cw2", name: "White Horse + Red Bull", price: 180.0 },
+      { id: "cw3", name: "Red Label + Vibe 2L", price: 179.9 },
+      { id: "cw4", name: "Red Label + Red Bull", price: 220.0 },
+      { id: "cw5", name: "Black Label + Vibe 2L", price: 199.9 },
+      { id: "cw6", name: "Black Label + Red Bull", price: 279.9 },
+      { id: "cw7", name: "Gold Label + Red Bull", price: 425.0 },
+      { id: "cw8", name: "Buchanan's + Red Bull", price: 325.0 },
+      { id: "cw9", name: "Jack Daniel's (Tradicional ou Sabor) + Red Bull", detail: "Informe o sabor nas observações", price: 279.9 }
+    ]
+  },
+  {
+    tab: "Combos",
+    section: "Combo de Gin",
+    items: [
+      { id: "cg1", name: "Eternity + Vibe ou Bally", detail: "Informe o energético nas observações", price: 80.0 },
+      { id: "cg2", name: "Rocks + Vibe ou Bally", detail: "Informe o energético nas observações", price: 85.0 },
+      { id: "cg3", name: "Tanqueray + Red Bull", price: 250.0 },
+      { id: "cg4", name: "Tanqueray Bossa Nova + Red Bull", price: 289.9 },
+      { id: "cg5", name: "Tanqueray Royale + Red Bull", price: 289.9 },
+      { id: "cg6", name: "Beefeater + Red Bull", price: 190.0 }
+    ]
+  },
+  {
+    tab: "Combos",
+    section: "Combo de Vodka",
+    items: [
+      { id: "cv1", name: "Smirnoff + Vibe 2L", price: 95.0 },
+      { id: "cv2", name: "Smirnoff + Red Bull", price: 139.9 },
+      { id: "cv3", name: "Askov + Vibe 2L", price: 75.0 },
+      { id: "cv4", name: "Cîroc + Red Bull", price: 330.0 }
+    ]
+  },
+
+  // ---------- DOSES ----------
+  {
+    tab: "Doses",
+    section: "Doses de Whisky",
+    items: [
+      { id: "dw1", name: "Cavalo", price: 35.0 },
+      { id: "dw2", name: "Red Label", price: 40.0 },
+      { id: "dw3", name: "Black Label", price: 60.0 },
+      { id: "dw4", name: "Gold Label", price: 80.0 },
+      { id: "dw5", name: "Jack Daniel's", price: 45.0 },
+      { id: "dw6", name: "Jack Daniel's Maçã ou Mel", detail: "Informe o sabor nas observações", price: 50.0 },
+      { id: "dw7", name: "Buchanan's", price: 60.0 },
+      { id: "dw8", name: "Old Parr", price: 60.0 },
+      { id: "dw9", name: "Chivas", price: 60.0 }
+    ]
+  },
+  {
+    tab: "Doses",
+    section: "Doses de Vodka",
+    items: [
+      { id: "dv1", name: "Smirnoff", price: 35.0 },
+      { id: "dv2", name: "Absolut", price: 50.0 },
+      { id: "dv3", name: "Cîroc", price: 75.0 }
+    ]
+  },
+  {
+    tab: "Doses",
+    section: "Doses de Gin",
+    items: [
+      { id: "dg1", name: "Tanqueray", price: 45.0 },
+      { id: "dg2", name: "Tanqueray Bossa Nova", price: 50.0 },
+      { id: "dg3", name: "Tanqueray Royale", price: 50.0 },
+      { id: "dg4", name: "Beefeater", price: 45.0 },
+      { id: "dg5", name: "Rocks ou Eternity", detail: "Informe a marca nas observações", price: 35.0 }
+    ]
+  },
+
+  // ---------- CERVEJAS ----------
+  {
+    tab: "Cervejas",
+    section: "Fardos de Cerveja",
+    items: [
+      { id: "cf1", name: "Skol 350ml", detail: "Fardo com 12 latas", price: 55.0 },
+      { id: "cf2", name: "Skol 269ml", detail: "Fardo com 15 latas", price: 55.0 },
+      { id: "cf3", name: "Amstel 269ml", detail: "Fardo com 12 latas", price: 55.0 },
+      { id: "cf4", name: "Heineken 350ml", detail: "Fardo com 12 latas", price: 89.9 },
+      { id: "cf5", name: "Heineken 269ml", detail: "Fardo com 8 latas", price: 50.0 },
+      { id: "cf6", name: "Original 269ml", detail: "Fardo com 8 latas", price: 45.0 },
+      { id: "cf7", name: "Budweiser 269ml", detail: "Fardo com 8 latas", price: 45.0 },
+      { id: "cf8", name: "Spaten 269ml", detail: "Fardo com 8 latas", price: 45.0 },
+      { id: "cf9", name: "Brahma Duplo Malte 350ml", detail: "Fardo com 12 latas", price: 69.9 },
+      { id: "cf10", name: "Stella Gold 350ml", detail: "Fardo com 12 latas", price: 89.9 },
+      { id: "cf11", name: "Stella Gold 269ml", detail: "Fardo com 8 latas", price: 59.9 }
+    ]
+  },
+  {
+    tab: "Cervejas",
+    section: "Long Neck",
+    items: [
+      { id: "cl1", name: "Heineken Ultimate", price: 13.9 },
+      { id: "cl2", name: "Corona Zero", price: 13.9 },
+      { id: "cl3", name: "Heineken Zero", price: 12.9 },
+      { id: "cl4", name: "Stella Gold", price: 12.9 },
+      { id: "cl5", name: "Heineken", price: 12.9 },
+      { id: "cl6", name: "Budweiser", price: 12.9 },
+      { id: "cl7", name: "Corona", price: 13.9 },
+      { id: "cl8", name: "Beck's", price: 12.9 },
+      { id: "cl9", name: "Skol Beats", price: 14.9 },
+      { id: "cl10", name: "Smirnoff Ice", price: 14.9 }
+    ]
+  },
+  {
+    tab: "Cervejas",
+    section: "Garrafas 600 ml",
+    items: [
+      { id: "cs1", name: "Original 600 ml", price: 18.0 },
+      { id: "cs2", name: "Heineken 600 ml", price: 20.0 },
+      { id: "cs3", name: "Stella Gold 600 ml", price: 22.9 },
+      { id: "cs4", name: "Spaten 600 ml", price: 18.0 },
+      { id: "cs5", name: "Corona 600 ml", price: 22.9 }
+    ]
+  },
+
+  // ---------- VINHOS & ESPUMANTES ----------
+  {
+    tab: "Vinhos & Espumantes",
+    section: "Vinhos e Espumantes",
+    items: [
+      { id: "ve1", name: "Concha y Toro", price: 39.9 },
+      { id: "ve2", name: "Casillero del Diablo", price: 89.9 },
+      { id: "ve3", name: "Chandon", price: 139.9 },
+      { id: "ve4", name: "Salton", price: 49.9 },
+      { id: "ve5", name: "Chilano", price: 29.9 },
+      { id: "ve6", name: "Casal Garcia", price: 89.9 },
+      { id: "ve7", name: "Ballon", price: 34.9 }
+    ]
+  },
+
+  // ---------- NARGUILÉ ----------
+  {
+    tab: "Narguilé",
+    section: "Essências Ziggy",
+    items: [
+      { id: "es1", name: "Ziggy Yogurt", price: 18.9 },
+      { id: "es2", name: "Ziggy Duas Goiabas", price: 18.9 },
+      { id: "es3", name: "Ziggy Menta", price: 18.9 },
+      { id: "es4", name: "Ziggy Sorvete de Limão", price: 18.9 },
+      { id: "es5", name: "Ziggy Banana", price: 18.9 },
+      { id: "es6", name: "Ziggy Caju Tropical", price: 18.9 },
+      { id: "es7", name: "Ziggy Maracujá", price: 18.9 },
+      { id: "es8", name: "Ziggy Red Lemonade", price: 18.9 },
+      { id: "es9", name: "Ziggy 7 Belo", price: 18.9 },
+      { id: "es10", name: "Ziggy Chiclete", price: 18.9 }
+    ]
+  },
+  {
+    tab: "Narguilé",
+    section: "Carvão e Alumínio (Soltos)",
+    items: [
+      { id: "na1", name: "Carvão (Unidade solta)", price: 2.0 },
+      { id: "na2", name: "Alumínio (Folha solta)", price: 2.0 }
+    ]
+  },
+
+  // ---------- TABACARIA ----------
+  {
+    tab: "Tabacaria",
+    section: "Cigarros",
+    items: [
+      { id: "ci1", name: "Marlboro Light", price: 25.0 },
+      { id: "ci2", name: "Marlboro Blue Ice", price: 25.0 },
+      { id: "ci3", name: "Gudang Menta ou Tradicional", detail: "Informe o sabor nas observações", price: 45.0 }
+    ]
+  },
+  {
+    tab: "Tabacaria",
+    section: "Palheiros",
+    items: [
+      { id: "pa1", name: "Santropez Menta", price: 39.9 },
+      { id: "pa2", name: "Santropez Tradicional", price: 39.9 },
+      { id: "pa3", name: "Paulistinha Menta ou Tradicional", detail: "Informe o sabor nas observações", price: 45.0 }
+    ]
+  },
+  {
+    tab: "Tabacaria",
+    section: "Tabacos",
+    items: [
+      { id: "tb1", name: "Acrema", price: 26.9 },
+      { id: "tb2", name: "Sasso", price: 26.9 },
+      { id: "tb3", name: "Tab", price: 26.9 },
+      { id: "tb4", name: "Amsterdam 25g", price: 28.9 },
+      { id: "tb5", name: "Amsterdam 15g", price: 18.9 },
+      { id: "tb6", name: "Rainbow", price: 28.9 },
+      { id: "tb7", name: "Hi Tobacco", price: 38.9 },
+      { id: "tb8", name: "Santorini", price: 34.9 }
+    ]
+  },
+  {
+    tab: "Tabacaria",
+    section: "Piteiras e Filtros",
+    items: [
+      { id: "pf1", name: "Piteiras Yellow Finger", price: 15.0 },
+      { id: "pf2", name: "Filtros", price: 15.0 }
+    ]
+  },
+  {
+    tab: "Tabacaria",
+    section: "Sedas",
+    items: [
+      { id: "sd1", name: "Papelito", price: 6.0 },
+      { id: "sd2", name: "Bem Bolado", price: 6.0 },
+      { id: "sd3", name: "Smoking", price: 10.0 },
+      { id: "sd4", name: "King Pequena", price: 5.0 }
+    ]
+  },
+
+  // ---------- OUTROS ----------
+  {
+    tab: "Outros",
+    section: "Outros Produtos",
+    items: [
+      { id: "ot1", name: "Xeque Mate", price: 20.0 },
+      { id: "ot2", name: "Mascate", price: 22.9 },
+      { id: "ot3", name: "Carvão para Churrasco 2kg", price: 23.0 }
+    ]
+  }
+];
+
+// =========================================
+// ESTADO DA APLICAÇÃO
+// =========================================
+let activeTab = "Todos";
+let searchTerm = "";
+const cart = new Map(); // id -> { item, section, qty }
+
+// =========================================
+// ELEMENTOS DO DOM
+// =========================================
+const categoryTabsEl = document.getElementById("categoryTabs");
+const menuContainerEl = document.getElementById("menuContainer");
+const emptyStateEl = document.getElementById("emptyState");
+const searchInputEl = document.getElementById("searchInput");
+
+const cartFloatBtn = document.getElementById("cartFloatBtn");
+const cartCountEl = document.getElementById("cartCount");
+const cartFloatTotalEl = document.getElementById("cartFloatTotal");
+
+const cartModal = document.getElementById("cartModal");
+const closeModalBtn = document.getElementById("closeModalBtn");
+const closeModalBackdrop = document.getElementById("closeModalBackdrop");
+const cartItemsEl = document.getElementById("cartItems");
+const cartTotalEl = document.getElementById("cartTotal");
+const deliveryTypeEl = document.getElementById("deliveryType");
+const addressGroupEl = document.getElementById("addressGroup");
+const sendWhatsAppBtn = document.getElementById("sendWhatsAppBtn");
+
+// =========================================
+// UTILITÁRIOS
+// =========================================
+function formatCurrency(value) {
+  return value.toLocaleString("pt-BR", {
+    style: "currency",
+    currency: "BRL"
+  });
+}
+
+function findItemById(id) {
+  for (const group of CATALOG) {
+    const found = group.items.find((item) => item.id === id);
+    if (found) return { item: found, section: group.section };
+  }
+  return null;
+}
+
+// =========================================
+// RENDERIZAÇÃO
+// =========================================
+function renderTabs() {
+  categoryTabsEl.innerHTML = "";
+
+  TABS.forEach((tab) => {
+    const btn = document.createElement("button");
+    btn.className = `tab-btn ${tab === activeTab ? "active" : ""}`;
+    btn.setAttribute("role", "tab");
+    btn.setAttribute("aria-selected", tab === activeTab ? "true" : "false");
+    btn.textContent = tab;
+
+    btn.addEventListener("click", () => {
+      activeTab = tab;
+      renderTabs();
+      renderMenu();
+      window.scrollTo({ top: document.querySelector(".sticky-nav").offsetTop, behavior: "smooth" });
+    });
+
+    categoryTabsEl.appendChild(btn);
+  });
+}
+
+function renderMenu() {
+  const normalizedSearch = searchTerm.trim().toLowerCase();
+  menuContainerEl.innerHTML = "";
+
+  let totalVisibleItems = 0;
+
+  CATALOG.forEach((group) => {
+    if (activeTab !== "Todos" && group.tab !== activeTab) return;
+
+    const filteredItems = group.items.filter((item) => {
+      if (!normalizedSearch) return true;
+      return (
+        item.name.toLowerCase().includes(normalizedSearch) ||
+        (item.detail && item.detail.toLowerCase().includes(normalizedSearch)) ||
+        group.section.toLowerCase().includes(normalizedSearch) ||
+        group.tab.toLowerCase().includes(normalizedSearch)
+      );
+    });
+
+    if (filteredItems.length === 0) return;
+
+    totalVisibleItems += filteredItems.length;
+
+    const sectionEl = document.createElement("section");
+    sectionEl.className = "menu-section";
+    sectionEl.innerHTML = `
+      <div class="section-header">
+        <h2>${group.section}</h2>
+        <span class="section-count">${filteredItems.length} ${filteredItems.length === 1 ? "item" : "itens"}</span>
+      </div>
+      <div class="menu-grid"></div>
+    `;
+
+    const gridEl = sectionEl.querySelector(".menu-grid");
+
+    filteredItems.forEach((item) => {
+      const currentQty = cart.get(item.id)?.qty || 0;
+
+      const card = document.createElement("article");
+      card.className = "card";
+      card.innerHTML = `
+        <div class="card-info">
+          <div class="card-name">${item.name}</div>
+          ${item.detail ? `<div class="card-detail">${item.detail}</div>` : ""}
+          <div class="card-price">${formatCurrency(item.price)}</div>
+        </div>
+        <div class="card-action">
+          ${
+            currentQty > 0
+              ? `
+                <div class="inline-qty">
+                  <button type="button" data-action="dec" aria-label="Remover uma unidade">-</button>
+                  <span>${currentQty}</span>
+                  <button type="button" data-action="inc" aria-label="Adicionar uma unidade">+</button>
+                </div>
+              `
+              : `<button type="button" class="add-btn" data-action="add">+ Adicionar</button>`
+          }
+        </div>
+      `;
+
+      const addBtn = card.querySelector('[data-action="add"]');
+      const decBtn = card.querySelector('[data-action="dec"]');
+      const incBtn = card.querySelector('[data-action="inc"]');
+
+      if (addBtn) addBtn.addEventListener("click", () => addToCart(item.id));
+      if (decBtn) decBtn.addEventListener("click", () => changeQty(item.id, -1));
+      if (incBtn) incBtn.addEventListener("click", () => changeQty(item.id, 1));
+
+      gridEl.appendChild(card);
+    });
+
+    menuContainerEl.appendChild(sectionEl);
+  });
+
+  emptyStateEl.classList.toggle("hidden", totalVisibleItems > 0);
+}
+
+function renderCartSummary() {
+  let totalQty = 0;
+  let totalPrice = 0;
+
+  cart.forEach(({ item, qty }) => {
+    totalQty += qty;
+    totalPrice += item.price * qty;
+  });
+
+  cartCountEl.textContent = totalQty;
+  cartFloatTotalEl.textContent = formatCurrency(totalPrice);
+  cartTotalEl.textContent = formatCurrency(totalPrice);
+
+  cartFloatBtn.classList.toggle("hidden", totalQty === 0);
+  renderCartItems();
+}
+
+function renderCartItems() {
+  cartItemsEl.innerHTML = "";
+
+  if (cart.size === 0) {
+    cartItemsEl.innerHTML = '<p style="color:#b4c0b9;font-size:0.9rem;">Seu carrinho está vazio.</p>';
+    return;
+  }
+
+  cart.forEach(({ item, section, qty }) => {
+    const row = document.createElement("div");
+    row.className = "cart-item";
+    row.innerHTML = `
+      <div class="cart-item-info">
+        <strong>${item.name}</strong>
+        <span>${section} • ${formatCurrency(item.price * qty)}</span>
+      </div>
+      <div class="qty-controls">
+        <button type="button" class="qty-btn" data-action="dec" aria-label="Remover uma unidade">-</button>
+        <span>${qty}</span>
+        <button type="button" class="qty-btn" data-action="inc" aria-label="Adicionar uma unidade">+</button>
+      </div>
+    `;
+
+    row.querySelector('[data-action="dec"]').addEventListener("click", () => changeQty(item.id, -1));
+    row.querySelector('[data-action="inc"]').addEventListener("click", () => changeQty(item.id, 1));
+    cartItemsEl.appendChild(row);
+  });
+}
+
+// =========================================
+// AÇÕES DO CARRINHO
+// =========================================
+function addToCart(itemId) {
+  const result = findItemById(itemId);
+  if (!result) return;
+
+  if (cart.has(itemId)) {
+    cart.get(itemId).qty += 1;
+  } else {
+    cart.set(itemId, { item: result.item, section: result.section, qty: 1 });
+  }
+
+  renderCartSummary();
+  renderMenu();
+}
+
+function changeQty(itemId, delta) {
+  if (!cart.has(itemId)) return;
+
+  const entry = cart.get(itemId);
+  entry.qty += delta;
+
+  if (entry.qty <= 0) {
+    cart.delete(itemId);
+  }
+
+  renderCartSummary();
+  renderMenu();
+}
+
+function sendOrderToWhatsApp() {
+  if (cart.size === 0) {
+    alert("Adicione pelo menos um item ao pedido.");
+    return;
+  }
+
+  const name = document.getElementById("customerName").value.trim() || "Não informado";
+  const deliveryType = deliveryTypeEl.value;
+  const address = document.getElementById("customerAddress").value.trim();
+  const notes = document.getElementById("orderNotes").value.trim();
+
+  let message = `🎄 *Pedido - ${STORE_NAME}*\n`;
+  message += `*Cliente:* ${name}\n`;
+  message += `*Recebimento:* ${deliveryType}\n`;
+  if (deliveryType === "Entrega" && address) {
+    message += `*Endereço:* ${address}\n`;
+  }
+
+  message += `\n*Itens do pedido:*\n`;
+
+  let total = 0;
+  cart.forEach(({ item, qty }) => {
+    const subtotal = item.price * qty;
+    total += subtotal;
+    message += `• ${qty}x ${item.name} — ${formatCurrency(subtotal)}\n`;
+  });
+
+  if (notes) {
+    message += `\n*Observações:* ${notes}\n`;
+  }
+
+  message += `\n*Total estimado:* ${formatCurrency(total)}`;
+
+  const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+  window.open(url, "_blank");
+}
+
+// =========================================
+// EVENTOS
+// =========================================
+searchInputEl.addEventListener("input", (event) => {
+  searchTerm = event.target.value;
+  renderMenu();
+});
+
+cartFloatBtn.addEventListener("click", () => {
+  cartModal.classList.remove("hidden");
+});
+
+function closeModal() {
+  cartModal.classList.add("hidden");
+}
+
+closeModalBtn.addEventListener("click", closeModal);
+closeModalBackdrop.addEventListener("click", closeModal);
+
+deliveryTypeEl.addEventListener("change", () => {
+  addressGroupEl.classList.toggle("hidden", deliveryTypeEl.value !== "Entrega");
+});
+
+sendWhatsAppBtn.addEventListener("click", sendOrderToWhatsApp);
+
+// Inicialização
+renderTabs();
+renderMenu();
+renderCartSummary();

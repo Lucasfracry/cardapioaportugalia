@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adega Portugalia | Cardápio de Natal</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <span class="badge-natal">Especial de Natal</span>
+      <h1>Adega Portugalia</h1>
+      <p>Bebidas geladas, combos, vinhos, narguilé e tabacaria para a sua festa.</p>
+      <div class="status-bar">
+        <span class="status-dot"></span>
+        <span>Pedidos pelo WhatsApp • (11) 97747-7557</span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="sticky-nav" aria-label="Navegação do cardápio">
+    <div class="nav-inner">
+      <div class="search-box">
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Buscar bebida, combo, cigarro, essência..."
+          aria-label="Buscar no cardápio"
+        />
+      </div>
+      <div class="tabs" id="categoryTabs" role="tablist">
+        <!-- Abas geradas pelo JavaScript -->
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div id="menuContainer" aria-live="polite">
+      <!-- Seções e produtos gerados pelo JavaScript -->
+    </div>
+
+    <p id="emptyState" class="empty-state hidden">
+      Nenhum item encontrado para essa busca.
+    </p>
+  </main>
+
+  <button id="cartFloatBtn" class="cart-float hidden" aria-label="Abrir carrinho">
+    <span>Ver pedido (<strong id="cartCount">0</strong>)</span>
+    <span id="cartFloatTotal">R$ 0,00</span>
+  </button>
+
+  <div id="cartModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+    <div class="modal-backdrop" id="closeModalBackdrop"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="cartTitle">Seu Pedido</h2>
+        <button id="closeModalBtn" class="icon-btn" aria-label="Fechar carrinho">&times;</button>
+      </div>
+
+      <div id="cartItems" class="cart-items">
+        <!-- Itens do carrinho -->
+      </div>
+
+      <div class="cart-form">
+        <label for="customerName">Seu nome</label>
+        <input type="text" id="customerName" placeholder="Ex: João" />
+
+        <label for="deliveryType">Retirada ou entrega</label>
+        <select id="deliveryType">
+          <option value="Entrega">Entrega</option>
+          <option value="Retirada na loja">Retirada na loja</option>
+        </select>
+
+        <div id="addressGroup">
+          <label for="customerAddress">Endereço / Complemento</label>
+          <input
+            type="text"
+            id="customerAddress"
+            placeholder="Rua, número, apto ou referência..."
+          />
+        </div>
+
+        <label for="orderNotes">Observações (ex: sabor, troca, troco)</label>
+        <input
+          type="text"
+          id="orderNotes"
+          placeholder="Ex: Jack de maçã, Vibe ou Bally..."
+        />
+      </div>
+
+      <div class="cart-footer">
+        <div class="total-row">
+          <span>Total estimado</span>
+          <strong id="cartTotal">R$ 0,00</strong>
+        </div>
+        <button id="sendWhatsAppBtn" class="whatsapp-btn">
+          Enviar pedido no WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p><strong>Adega Portugalia</strong> • Venda proibida para menores de 18 anos.</p>
+    <p class="footer-sub">Beba com moderação • Valores e estoque sujeitos a confirmação.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
