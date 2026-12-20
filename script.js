@@ -275,6 +275,9 @@ const cartItemsEl = document.getElementById("cartItems");
 const cartTotalEl = document.getElementById("cartTotal");
 const deliveryTypeEl = document.getElementById("deliveryType");
 const addressGroupEl = document.getElementById("addressGroup");
+const paymentMethodEl = document.getElementById("paymentMethod");
+const changeGroupEl = document.getElementById("changeGroup");
+const changeForEl = document.getElementById("changeFor");
 const sendWhatsAppBtn = document.getElementById("sendWhatsAppBtn");
 
 // =========================================
@@ -418,7 +421,7 @@ function renderCartItems() {
   cartItemsEl.innerHTML = "";
 
   if (cart.size === 0) {
-    cartItemsEl.innerHTML = '<p style="color:#b4c0b9;font-size:0.9rem;">Seu carrinho está vazio.</p>';
+    cartItemsEl.innerHTML = '<p style="color:#5c6660;font-size:0.9rem;">Seu carrinho está vazio.</p>';
     return;
   }
 
@@ -483,6 +486,8 @@ function sendOrderToWhatsApp() {
   const name = document.getElementById("customerName").value.trim() || "Não informado";
   const deliveryType = deliveryTypeEl.value;
   const address = document.getElementById("customerAddress").value.trim();
+  const paymentMethod = paymentMethodEl.value;
+  const changeFor = changeForEl.value.trim();
   const notes = document.getElementById("orderNotes").value.trim();
 
   let message = `🎄 *Pedido - ${STORE_NAME}*\n`;
@@ -490,6 +495,11 @@ function sendOrderToWhatsApp() {
   message += `*Recebimento:* ${deliveryType}\n`;
   if (deliveryType === "Entrega" && address) {
     message += `*Endereço:* ${address}\n`;
+  }
+
+  message += `*Pagamento:* ${paymentMethod}\n`;
+  if (paymentMethod === "Dinheiro") {
+    message += `*Troco:* ${changeFor || "Não precisa / a confirmar"}\n`;
   }
 
   message += `\n*Itens do pedido:*\n`;
@@ -532,6 +542,14 @@ closeModalBackdrop.addEventListener("click", closeModal);
 
 deliveryTypeEl.addEventListener("change", () => {
   addressGroupEl.classList.toggle("hidden", deliveryTypeEl.value !== "Entrega");
+});
+
+paymentMethodEl.addEventListener("change", () => {
+  const isCash = paymentMethodEl.value === "Dinheiro";
+  changeGroupEl.classList.toggle("hidden", !isCash);
+  if (!isCash) {
+    changeForEl.value = "";
+  }
 });
 
 sendWhatsAppBtn.addEventListener("click", sendOrderToWhatsApp);

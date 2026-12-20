@@ -88,7 +88,23 @@
           />
         </div>
 
-        <label for="orderNotes">Observações (ex: sabor, troca, troco)</label>
+        <label for="paymentMethod">Forma de pagamento</label>
+        <select id="paymentMethod">
+          <option value="Pix">Pix</option>
+          <option value="Cartão">Cartão (Crédito / Débito)</option>
+          <option value="Dinheiro">Dinheiro</option>
+        </select>
+
+        <div id="changeGroup" class="hidden">
+          <label for="changeFor">Precisa de troco? (para quanto?)</label>
+          <input
+            type="text"
+            id="changeFor"
+            placeholder="Ex: R$ 100,00 ou Não preciso"
+          />
+        </div>
+
+        <label for="orderNotes">Observações (ex: sabor, troca)</label>
         <input
           type="text"
           id="orderNotes"
