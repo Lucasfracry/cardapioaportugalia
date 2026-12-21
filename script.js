@@ -22,20 +22,20 @@ const TABS = [
 // CATÁLOGO COMPLETO ORGANIZADO POR SEÇÕES
 // =========================================
 const CATALOG = [
-  // ---------- COMBOS ----------
+// ---------- COMBOS ----------
   {
     tab: "Combos",
     section: "Combo de Whisky",
     items: [
-      { id: "cw1", name: "White Horse + Vibe 2L", price: 140.0 },
-      { id: "cw2", name: "White Horse + Red Bull", price: 180.0 },
-      { id: "cw3", name: "Red Label + Vibe 2L", price: 179.9 },
-      { id: "cw4", name: "Red Label + Red Bull", price: 220.0 },
-      { id: "cw5", name: "Black Label + Vibe 2L", price: 199.9 },
-      { id: "cw6", name: "Black Label + Red Bull", price: 279.9 },
-      { id: "cw7", name: "Gold Label + Red Bull", price: 425.0 },
-      { id: "cw8", name: "Buchanan's + Red Bull", price: 325.0 },
-      { id: "cw9", name: "Jack Daniel's (Tradicional ou Sabor) + Red Bull", detail: "Informe o sabor nas observações", price: 279.9 }
+      { id: "cw1", name: "White Horse + Vibe 2L", detail: "Acompanha 4 gelos de coco, 4 copos e 1 energético 2 litros", price: 140.0 },
+      { id: "cw2", name: "White Horse + Red Bull", detail: "Acompanha 4 gelos de coco, 4 copos e 4 Red Bull", price: 180.0 },
+      { id: "cw3", name: "Red Label + Vibe 2L", detail: "Acompanha 4 gelos de coco, 4 copos e 1 energético 2 litros", price: 179.9 },
+      { id: "cw4", name: "Red Label + Red Bull", detail: "Acompanha 4 gelos de coco, 4 copos e 4 Red Bull", price: 220.0 },
+      { id: "cw5", name: "Black Label + Vibe 2L", detail: "Acompanha 4 gelos de coco, 4 copos e 1 energético 2 litros", price: 199.9 },
+      { id: "cw6", name: "Black Label + Red Bull", detail: "Acompanha 4 gelos de coco, 4 copos e 4 Red Bull", price: 279.9 },
+      { id: "cw7", name: "Gold Label + Red Bull", detail: "Acompanha 4 gelos de coco, 4 copos e 4 Red Bull", price: 425.0 },
+      { id: "cw8", name: "Buchanan's + Red Bull", detail: "Acompanha 4 gelos de coco, 4 copos e 4 Red Bull", price: 325.0 },
+      { id: "cw9", name: "Jack Daniel's (Tradicional ou Sabor) + Red Bull", detail: "Acompanha 4 gelos de coco, 4 copos e 4 Red Bull • Informe o sabor nas observações", price: 279.9 }
     ]
   },
   {
@@ -44,20 +44,20 @@ const CATALOG = [
     items: [
       { id: "cg1", name: "Eternity + Vibe ou Bally", detail: "Informe o energético nas observações", price: 80.0 },
       { id: "cg2", name: "Rocks + Vibe ou Bally", detail: "Informe o energético nas observações", price: 85.0 },
-      { id: "cg3", name: "Tanqueray + Red Bull", price: 250.0 },
-      { id: "cg4", name: "Tanqueray Bossa Nova + Red Bull", price: 289.9 },
-      { id: "cg5", name: "Tanqueray Royale + Red Bull", price: 289.9 },
-      { id: "cg6", name: "Beefeater + Red Bull", price: 190.0 }
+      { id: "cg3", name: "Tanqueray + Red Bull", detail: "Acompanha 4 gelos de coco, 4 copos e 4 Red Bull", price: 250.0 },
+      { id: "cg4", name: "Tanqueray Bossa Nova + Red Bull", detail: "Acompanha 4 gelos de coco, 4 copos e 4 Red Bull", price: 289.9 },
+      { id: "cg5", name: "Tanqueray Royale + Red Bull", detail: "Acompanha 4 gelos de coco, 4 copos e 4 Red Bull", price: 289.9 },
+      { id: "cg6", name: "Beefeater + Red Bull", detail: "Acompanha 4 gelos de coco, 4 copos e 4 Red Bull", price: 190.0 }
     ]
   },
   {
     tab: "Combos",
     section: "Combo de Vodka",
     items: [
-      { id: "cv1", name: "Smirnoff + Vibe 2L", price: 95.0 },
-      { id: "cv2", name: "Smirnoff + Red Bull", price: 139.9 },
-      { id: "cv3", name: "Askov + Vibe 2L", price: 75.0 },
-      { id: "cv4", name: "Cîroc + Red Bull", price: 330.0 }
+      { id: "cv1", name: "Smirnoff + Vibe 2L", detail: "Acompanha 4 gelos de coco, 4 copos e 1 energético 2 litros", price: 95.0 },
+      { id: "cv2", name: "Smirnoff + Red Bull", detail: "Acompanha 4 gelos de coco, 4 copos e 4 Red Bull", price: 139.9 },
+      { id: "cv3", name: "Askov + Vibe 2L", detail: "Acompanha 4 gelos de coco, 4 copos e 1 energético 2 litros", price: 75.0 },
+      { id: "cv4", name: "Cîroc + Red Bull", detail: "Acompanha 4 gelos de coco, 4 copos e 4 Red Bull", price: 330.0 }
     ]
   },
 
@@ -99,6 +99,7 @@ const CATALOG = [
   },
 
   // ---------- CERVEJAS ----------
+  // ---------- CERVEJAS ----------
   {
     tab: "Cervejas",
     section: "Fardos de Cerveja",
@@ -114,6 +115,25 @@ const CATALOG = [
       { id: "cf9", name: "Brahma Duplo Malte 350ml", detail: "Fardo com 12 latas", price: 69.9 },
       { id: "cf10", name: "Stella Gold 350ml", detail: "Fardo com 12 latas", price: 89.9 },
       { id: "cf11", name: "Stella Gold 269ml", detail: "Fardo com 8 latas", price: 59.9 }
+    ]
+  },
+  {
+    tab: "Cervejas",
+    section: "Cervejas Lata (Unidade)",
+    items: [
+      { id: "cla1", name: "Skol 269ml", price: 5.0 },
+      { id: "cla2", name: "Skol 350ml", price: 6.0 },
+      { id: "cla3", name: "Heineken 350ml", price: 8.9 },
+      { id: "cla4", name: "Heineken 269ml", price: 7.9 },
+      { id: "cla5", name: "Amstel 269ml", price: 5.9 },
+      { id: "cla6", name: "Budweiser 269ml", price: 5.9 },
+      { id: "cla7", name: "Stella 269ml", price: 5.9 },
+      { id: "cla8", name: "Original 269ml", price: 5.9 },
+      { id: "cla9", name: "Stella Gold 269ml", price: 7.9 },
+      { id: "cla10", name: "Stella Gold 350ml", price: 9.9 },
+      { id: "cla11", name: "Brahma Duplo Malte 350ml", price: 6.9 },
+      { id: "cla12", name: "Spaten 269ml", price: 6.9 },
+      { id: "cla13", name: "Spaten 350ml", price: 7.9 }
     ]
   },
   {
@@ -208,14 +228,14 @@ const CATALOG = [
     tab: "Tabacaria",
     section: "Tabacos",
     items: [
-      { id: "tb1", name: "Acrema", price: 26.9 },
-      { id: "tb2", name: "Sasso", price: 26.9 },
-      { id: "tb3", name: "Tab", price: 26.9 },
+      { id: "tb1", name: "Acrema 20g", price: 26.9 },
+      { id: "tb2", name: "Sasso 25g", price: 26.9 },
+      { id: "tb3", name: "Tab 25g", price: 26.9 },
       { id: "tb4", name: "Amsterdam 25g", price: 28.9 },
       { id: "tb5", name: "Amsterdam 15g", price: 18.9 },
-      { id: "tb6", name: "Rainbow", price: 28.9 },
-      { id: "tb7", name: "Hi Tobacco", price: 38.9 },
-      { id: "tb8", name: "Santorini", price: 34.9 }
+      { id: "tb6", name: "Rainbow 25g", price: 28.9 },
+      { id: "tb7", name: "Hi Tobacco 35g", price: 38.9 },
+      { id: "tb8", name: "Santorini 25g", price: 34.9 }
     ]
   },
   {
@@ -242,8 +262,8 @@ const CATALOG = [
     tab: "Outros",
     section: "Outros Produtos",
     items: [
-      { id: "ot1", name: "Xeque Mate", price: 20.0 },
-      { id: "ot2", name: "Mascate", price: 22.9 },
+      { id: "ot1", name: "Xeque Mate 350ml", price: 20.0 },
+      { id: "ot2", name: "Mascate 350ml", price: 22.9 },
       { id: "ot3", name: "Carvão para Churrasco 2kg", price: 23.0 }
     ]
   }
