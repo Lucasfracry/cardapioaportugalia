@@ -66,7 +66,7 @@ const CATALOG = [
     tab: "Doses",
     section: "Doses de Whisky",
     items: [
-      { id: "dw1", name: "Cavalo", price: 35.0 },
+      { id: "dw1", name: "Cavalo Branco", price: 35.0 },
       { id: "dw2", name: "Red Label", price: 40.0 },
       { id: "dw3", name: "Black Label", price: 60.0 },
       { id: "dw4", name: "Gold Label", price: 80.0 },
