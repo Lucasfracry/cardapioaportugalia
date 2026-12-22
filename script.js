@@ -37,7 +37,10 @@ const CATALOG = [
       { id: "cw6", name: "Black Label + Red Bull", detail: "Acompanha 4 gelos de coco, 4 copos e 4 Red Bull", price: 279.9 },
       { id: "cw7", name: "Gold Label + Red Bull", detail: "Acompanha 4 gelos de coco, 4 copos e 4 Red Bull", price: 425.0 },
       { id: "cw8", name: "Buchanan's + Red Bull", detail: "Acompanha 4 gelos de coco, 4 copos e 4 Red Bull", price: 325.0 },
-      { id: "cw9", name: "Jack Daniel's (Tradicional ou Sabor) + Red Bull", detail: "Acompanha 4 gelos de coco, 4 copos e 4 Red Bull • Informe o sabor nas observações", price: 279.9 }
+      { id: "cw9", name: "Jack Daniel's Tradicional + Red Bull", detail: "Acompanha 4 gelos de coco, 4 copos e 4 Red Bull", price: 279.9 },
+      { id: "cw10", name: "Jack Daniel's Honey + Red Bull", detail: "Acompanha 4 gelos de coco, 4 copos e 4 Red Bull", price: 279.9 },
+      { id: "cw11", name: "Jack Daniel's Apple + Red Bull", detail: "Acompanha 4 gelos de coco, 4 copos e 4 Red Bull", price: 279.9 },
+      { id: "cw12", name: "Jack Daniel's Blackberry + Red Bull", detail: "Acompanha 4 gelos de coco, 4 copos e 4 Red Bull", price: 279.9 }
     ]
   },
   {
