@@ -135,9 +135,28 @@
     </div>
   </div>
 
+  <!-- Tutorial passo a passo (Tour guiado) -->
+  <div id="tourLayer" class="tour-layer hidden" aria-modal="true" role="dialog" aria-labelledby="tourTitle">
+    <div id="tourSpotlight" class="tour-spotlight"></div>
+    <div id="tourTooltip" class="tour-tooltip">
+      <div id="tourArrow" class="tour-arrow"></div>
+      <div class="tour-header">
+        <span id="tourStepBadge" class="tour-step-badge">1 / 3</span>
+        <button type="button" id="tourSkipBtn" class="tour-skip-btn">Pular</button>
+      </div>
+      <h3 id="tourTitle">Título do passo</h3>
+      <p id="tourText">Descrição do passo.</p>
+      <div class="tour-actions">
+        <button type="button" id="tourPrevBtn" class="tour-btn tour-btn-secondary">Voltar</button>
+        <button type="button" id="tourNextBtn" class="tour-btn tour-btn-primary">Próximo</button>
+      </div>
+    </div>
+  </div>
+
   <footer class="footer">
     <p><strong>Adega Portugalia</strong> • Venda proibida para menores de 18 anos.</p>
     <p class="footer-sub">Beba com moderação • Valores e estoque sujeitos a confirmação.</p>
+    <button type="button" id="restartTourBtn" class="restart-tour-btn">Ver tutorial do cardápio</button>
   </footer>
 
   <script src="script.js"></script>

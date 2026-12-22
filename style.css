@@ -574,6 +574,145 @@ body {
   background: var(--whatsapp-dark);
 }
 
+/* =========================================
+   TUTORIAL PASSO A PASSO (TOUR GUIADO)
+   ========================================= */
+.tour-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  pointer-events: auto;
+}
+
+.tour-spotlight {
+  position: fixed;
+  border-radius: 14px;
+  box-shadow:
+    0 0 0 3px var(--red),
+    0 0 0 9999px rgba(15, 10, 10, 0.72);
+  transition: top 0.25s ease, left 0.25s ease, width 0.25s ease, height 0.25s ease;
+  pointer-events: none;
+}
+
+.tour-tooltip {
+  position: fixed;
+  width: min(310px, calc(100vw - 24px));
+  background: var(--surface);
+  color: var(--text);
+  border: 2px solid var(--red);
+  border-radius: 14px;
+  padding: 1rem;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+  z-index: 1002;
+}
+
+.tour-arrow {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background: var(--surface);
+  transform: rotate(45deg);
+}
+
+.tour-arrow.top {
+  top: -8px;
+  border-top: 2px solid var(--red);
+  border-left: 2px solid var(--red);
+}
+
+.tour-arrow.bottom {
+  bottom: -8px;
+  border-bottom: 2px solid var(--red);
+  border-right: 2px solid var(--red);
+}
+
+.tour-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.45rem;
+}
+
+.tour-step-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--red-dark);
+  background: var(--red-soft);
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+}
+
+.tour-skip-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tour-skip-btn:hover {
+  color: var(--red);
+}
+
+.tour-tooltip h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--red-dark);
+  margin-bottom: 0.3rem;
+}
+
+.tour-tooltip p {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-bottom: 0.85rem;
+}
+
+.tour-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.tour-btn {
+  border: none;
+  border-radius: 10px;
+  padding: 0.48rem 0.88rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tour-btn-secondary {
+  background: var(--surface-elevated);
+  color: var(--text);
+}
+
+.tour-btn-primary {
+  background: var(--red);
+  color: #ffffff;
+}
+
+.tour-btn-primary:hover {
+  background: var(--red-dark);
+}
+
+.restart-tour-btn {
+  margin-top: 0.7rem;
+  background: var(--surface);
+  color: var(--red-dark);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.35rem 0.9rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.restart-tour-btn:hover {
+  border-color: var(--red);
+}
+
 /* Rodapé */
 .footer {
   text-align: center;

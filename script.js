@@ -3,6 +3,7 @@
 // =========================================
 const STORE_NAME = "Adega Portugalia";
 const WHATSAPP_NUMBER = "5511977477557";
+const TOUR_STORAGE_KEY = "adega_portugalia_tour_v1";
 
 // =========================================
 // DEFINIÇÃO DAS ABAS (NAVEGAÇÃO)
@@ -24,7 +25,7 @@ const TABS = [
 // CATÁLOGO COMPLETO ORGANIZADO POR SEÇÕES
 // =========================================
 const CATALOG = [
-// ---------- COMBOS ----------
+  // ---------- COMBOS ----------
   {
     tab: "Combos",
     section: "Combo de Whisky",
@@ -103,7 +104,6 @@ const CATALOG = [
     ]
   },
 
-  // ---------- CERVEJAS ----------
   // ---------- CERVEJAS ----------
   {
     tab: "Cervejas",
@@ -312,10 +312,33 @@ const CATALOG = [
 ];
 
 // =========================================
+// PASSOS DO TUTORIAL (TOUR GUIADO)
+// =========================================
+const TOUR_STEPS = [
+  {
+    selector: "#searchInput",
+    title: "Pesquise seus itens",
+    text: "Digite o nome da bebida, marca, cigarro ou essência aqui para achar rapidinho o que procura."
+  },
+  {
+    selector: "#categoryTabs",
+    title: "Grupos de bebidas",
+    text: "Arraste e toque nas abas para filtrar por Combos, Doses, Cervejas, Vinhos, Não Alcoólicos e muito mais."
+  },
+  {
+    selector: ".add-btn",
+    title: "Adicione ao pedido",
+    text: "Toque em “+ Adicionar” para colocar no carrinho. Depois é só abrir “Ver pedido” e enviar no WhatsApp."
+  }
+];
+
+// =========================================
 // ESTADO DA APLICAÇÃO
 // =========================================
 let activeTab = "Todos";
 let searchTerm = "";
+let tourIndex = 0;
+let isTourActive = false;
 const cart = new Map(); // id -> { item, section, qty }
 
 // =========================================
@@ -341,6 +364,19 @@ const paymentMethodEl = document.getElementById("paymentMethod");
 const changeGroupEl = document.getElementById("changeGroup");
 const changeForEl = document.getElementById("changeFor");
 const sendWhatsAppBtn = document.getElementById("sendWhatsAppBtn");
+
+// Elementos do tutorial
+const tourLayerEl = document.getElementById("tourLayer");
+const tourSpotlightEl = document.getElementById("tourSpotlight");
+const tourTooltipEl = document.getElementById("tourTooltip");
+const tourArrowEl = document.getElementById("tourArrow");
+const tourStepBadgeEl = document.getElementById("tourStepBadge");
+const tourTitleEl = document.getElementById("tourTitle");
+const tourTextEl = document.getElementById("tourText");
+const tourPrevBtn = document.getElementById("tourPrevBtn");
+const tourNextBtn = document.getElementById("tourNextBtn");
+const tourSkipBtn = document.getElementById("tourSkipBtn");
+const restartTourBtn = document.getElementById("restartTourBtn");
 
 // =========================================
 // UTILITÁRIOS
@@ -584,6 +620,95 @@ function sendOrderToWhatsApp() {
 }
 
 // =========================================
+// LÓGICA DO TUTORIAL (TOUR GUIADO)
+// =========================================
+function positionTourStep() {
+  if (!isTourActive) return;
+
+  const step = TOUR_STEPS[tourIndex];
+  const target = document.querySelector(step.selector);
+
+  if (!target) {
+    endTour();
+    return;
+  }
+
+  const rect = target.getBoundingClientRect();
+  const pad = 6;
+
+  // Destaca o elemento alvo
+  tourSpotlightEl.style.top = `${Math.max(4, rect.top - pad)}px`;
+  tourSpotlightEl.style.left = `${Math.max(4, rect.left - pad)}px`;
+  tourSpotlightEl.style.width = `${Math.min(window.innerWidth - 8, rect.width + pad * 2)}px`;
+  tourSpotlightEl.style.height = `${rect.height + pad * 2}px`;
+
+  // Atualiza textos e botões
+  tourStepBadgeEl.textContent = `${tourIndex + 1} / ${TOUR_STEPS.length}`;
+  tourTitleEl.textContent = step.title;
+  tourTextEl.textContent = step.text;
+  tourPrevBtn.style.visibility = tourIndex === 0 ? "hidden" : "visible";
+  tourNextBtn.textContent = tourIndex === TOUR_STEPS.length - 1 ? "Concluir" : "Próximo";
+
+  // Calcula posição do balão (abaixo ou acima do alvo)
+  const tooltipRect = tourTooltipEl.getBoundingClientRect();
+  const gap = 16;
+  const spaceBelow = window.innerHeight - rect.bottom;
+  const showBelow = spaceBelow >= tooltipRect.height + gap + 12 || rect.top < tooltipRect.height + gap;
+
+  let top = showBelow ? rect.bottom + gap : rect.top - tooltipRect.height - gap;
+  top = Math.max(12, Math.min(top, window.innerHeight - tooltipRect.height - 12));
+
+  let left = rect.left + rect.width / 2 - tooltipRect.width / 2;
+  left = Math.max(12, Math.min(left, window.innerWidth - tooltipRect.width - 12));
+
+  tourTooltipEl.style.top = `${top}px`;
+  tourTooltipEl.style.left = `${left}px`;
+
+  // Posiciona a setinha apontando para o centro do elemento
+  const arrowLeft = Math.max(18, Math.min(rect.left + rect.width / 2 - left - 7, tooltipRect.width - 32));
+  tourArrowEl.className = `tour-arrow ${showBelow ? "top" : "bottom"}`;
+  tourArrowEl.style.left = `${arrowLeft}px`;
+}
+
+function showTourStep(index) {
+  tourIndex = index;
+  const step = TOUR_STEPS[tourIndex];
+  const target = document.querySelector(step.selector);
+
+  if (!target) {
+    endTour();
+    return;
+  }
+
+  target.scrollIntoView({ behavior: "smooth", block: "center" });
+  setTimeout(positionTourStep, 280);
+}
+
+function startTour() {
+  activeTab = "Todos";
+  searchTerm = "";
+  searchInputEl.value = "";
+  renderTabs();
+  renderMenu();
+
+  isTourActive = true;
+  tourLayerEl.classList.remove("hidden");
+  document.body.style.overflow = "hidden";
+  showTourStep(0);
+}
+
+function endTour() {
+  isTourActive = false;
+  tourLayerEl.classList.add("hidden");
+  document.body.style.overflow = "";
+  try {
+    localStorage.setItem(TOUR_STORAGE_KEY, "done");
+  } catch (e) {
+    // Ignora se o navegador bloquear localStorage
+  }
+}
+
+// =========================================
 // EVENTOS
 // =========================================
 searchInputEl.addEventListener("input", (event) => {
@@ -616,7 +741,33 @@ paymentMethodEl.addEventListener("change", () => {
 
 sendWhatsAppBtn.addEventListener("click", sendOrderToWhatsApp);
 
+// Eventos do tutorial
+tourPrevBtn.addEventListener("click", () => {
+  if (tourIndex > 0) showTourStep(tourIndex - 1);
+});
+
+tourNextBtn.addEventListener("click", () => {
+  if (tourIndex < TOUR_STEPS.length - 1) {
+    showTourStep(tourIndex + 1);
+  } else {
+    endTour();
+  }
+});
+
+tourSkipBtn.addEventListener("click", endTour);
+restartTourBtn.addEventListener("click", startTour);
+window.addEventListener("resize", positionTourStep);
+
 // Inicialização
 renderTabs();
 renderMenu();
 renderCartSummary();
+
+// Abre o tutorial automaticamente apenas na primeira visita
+try {
+  if (!localStorage.getItem(TOUR_STORAGE_KEY)) {
+    setTimeout(startTour, 600);
+  }
+} catch (e) {
+  // Ignora se o navegador bloquear localStorage
+}
