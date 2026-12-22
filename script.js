@@ -13,6 +13,8 @@ const TABS = [
   "Doses",
   "Cervejas",
   "Vinhos & Espumantes",
+  "Não Alcoólicos",
+  "Energéticos",
   "Narguilé",
   "Tabacaria",
   "Outros"
@@ -176,6 +178,43 @@ const CATALOG = [
       { id: "ve5", name: "Chilano", price: 29.9 },
       { id: "ve6", name: "Casal Garcia", price: 89.9 },
       { id: "ve7", name: "Ballon", price: 34.9 }
+    ]
+  },
+
+  // ---------- NÃO ALCOÓLICOS ----------
+  {
+    tab: "Não Alcoólicos",
+    section: "Não Alcoólicos",
+    items: [
+      { id: "nl1", name: "Coca-Cola Lata", price: 7.9 },
+      { id: "nl2", name: "Guaraná Lata", price: 7.9 },
+      { id: "nl3", name: "Coca-Cola 600ml", price: 9.9 },
+      { id: "nl4", name: "Coca-Cola 600ml Zero", price: 9.9 },
+      { id: "nl5", name: "Coca-Cola 2 Litros", price: 18.9 },
+      { id: "nl6", name: "Coca-Cola 2 Litros Zero", price: 18.9 },
+      { id: "nl7", name: "Guaraná 2 Litros", price: 18.9 },
+      { id: "nl8", name: "H2O 600ml", price: 9.9 },
+      { id: "nl9", name: "Gatorade", price: 9.9 },
+      { id: "nl10", name: "Schweppes 1,5 Litros", price: 17.9 },
+      { id: "nl11", name: "Água 1,5 Litros", price: 9.9 },
+      { id: "nl12", name: "Água 500ml", price: 5.0 }
+    ]
+  },
+
+  // ---------- ENERGÉTICOS ----------
+  {
+    tab: "Energéticos",
+    section: "Energéticos",
+    items: [
+      { id: "en1", name: "Red Bull Tradicional 250ml", price: 14.9 },
+      { id: "en2", name: "Red Bull Tropical 250ml", price: 14.9 },
+      { id: "en3", name: "Monster Tradicional 473ml", price: 14.9 },
+      { id: "en4", name: "Monster Mango Loko", price: 14.9 },
+      { id: "en5", name: "Vibe 2 Litros", price: 16.9 },
+      { id: "en6", name: "Bally Morango 2 Litros", price: 16.9 },
+      { id: "en7", name: "Bally Maçã Verde 2 Litros", price: 16.9 },
+      { id: "en8", name: "Bally Tropical 2 Litros", price: 16.9 },
+      { id: "en9", name: "Bally Morango com Pêssego 2 Litros", price: 16.9 }
     ]
   },
 
