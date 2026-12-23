@@ -10,7 +10,7 @@ const TOUR_STORAGE_KEY = "adega_portugalia_tour_v1";
 // =========================================
 const TABS = [
   "Todos",
-  "Combos",
+  "DESTILADOS",
   "Doses",
   "Cervejas",
   "Vinhos & Espumantes",
@@ -25,44 +25,77 @@ const TABS = [
 // CATÁLOGO COMPLETO ORGANIZADO POR SEÇÕES
 // =========================================
 const CATALOG = [
-  // ---------- COMBOS ----------
+  // ---------- DESTILADOS ----------
   {
-    tab: "Combos",
-    section: "Combo de Whisky",
+    tab: "DESTILADOS",
+    section: "Whisky",
     items: [
+      { id: "gw1", name: "White Horse 1L", detail: "Garrafa", price: 110.0 },
       { id: "cw1", name: "White Horse + Vibe 2L", detail: "Acompanha 4 gelos de coco, 4 copos e 1 energético 2 litros", price: 140.0 },
       { id: "cw2", name: "White Horse + Red Bull", detail: "Acompanha 4 gelos de coco, 4 copos e 4 Red Bull", price: 180.0 },
+
+      { id: "gw2", name: "Red Label 1L", detail: "Garrafa", price: 140.0 },
       { id: "cw3", name: "Red Label + Vibe 2L", detail: "Acompanha 4 gelos de coco, 4 copos e 1 energético 2 litros", price: 179.9 },
       { id: "cw4", name: "Red Label + Red Bull", detail: "Acompanha 4 gelos de coco, 4 copos e 4 Red Bull", price: 220.0 },
+
+      { id: "gw3", name: "Black Label 1L", detail: "Garrafa", price: 199.9 },
       { id: "cw5", name: "Black Label + Vibe 2L", detail: "Acompanha 4 gelos de coco, 4 copos e 1 energético 2 litros", price: 199.9 },
       { id: "cw6", name: "Black Label + Red Bull", detail: "Acompanha 4 gelos de coco, 4 copos e 4 Red Bull", price: 279.9 },
+
+      { id: "gw4", name: "Gold Label", detail: "Garrafa", price: 330.0 },
       { id: "cw7", name: "Gold Label + Red Bull", detail: "Acompanha 4 gelos de coco, 4 copos e 4 Red Bull", price: 425.0 },
+
+      { id: "gw5", name: "Buchanan's 1L", detail: "Garrafa", price: 269.9 },
       { id: "cw8", name: "Buchanan's + Red Bull", detail: "Acompanha 4 gelos de coco, 4 copos e 4 Red Bull", price: 325.0 },
+
+      { id: "gw6", name: "Jack Daniel's 1L", detail: "Garrafa", price: 189.9 },
       { id: "cw9", name: "Jack Daniel's Tradicional + Red Bull", detail: "Acompanha 4 gelos de coco, 4 copos e 4 Red Bull", price: 279.9 },
+
+      { id: "gw7", name: "Jack Daniel's Honey", detail: "Garrafa", price: 189.9 },
       { id: "cw10", name: "Jack Daniel's Honey + Red Bull", detail: "Acompanha 4 gelos de coco, 4 copos e 4 Red Bull", price: 279.9 },
+
+      { id: "gw8", name: "Jack Daniel's Apple", detail: "Garrafa", price: 189.9 },
       { id: "cw11", name: "Jack Daniel's Apple + Red Bull", detail: "Acompanha 4 gelos de coco, 4 copos e 4 Red Bull", price: 279.9 },
+
+      { id: "gw9", name: "Jack Daniel's Blackberry", detail: "Garrafa", price: 199.9 },
       { id: "cw12", name: "Jack Daniel's Blackberry + Red Bull", detail: "Acompanha 4 gelos de coco, 4 copos e 4 Red Bull", price: 279.9 }
     ]
   },
   {
-    tab: "Combos",
-    section: "Combo de Gin",
+    tab: "DESTILADOS",
+    section: "Gin",
     items: [
+      { id: "gg1", name: "Eternity 900ml", detail: "Garrafa", price: 39.9 },
       { id: "cg1", name: "Eternity + Vibe ou Bally", detail: "Informe o energético nas observações", price: 80.0 },
+
+      { id: "gg2", name: "Rocks 1L", detail: "Garrafa", price: 44.9 },
       { id: "cg2", name: "Rocks + Vibe ou Bally", detail: "Informe o energético nas observações", price: 85.0 },
+
+      { id: "gg3", name: "Tanqueray 750ml", detail: "Garrafa", price: 199.9 },
       { id: "cg3", name: "Tanqueray + Red Bull", detail: "Acompanha 4 gelos de coco, 4 copos e 4 Red Bull", price: 250.0 },
+
+      { id: "gg4", name: "Tanqueray Bossa Nova 750ml", detail: "Garrafa", price: 225.0 },
       { id: "cg4", name: "Tanqueray Bossa Nova + Red Bull", detail: "Acompanha 4 gelos de coco, 4 copos e 4 Red Bull", price: 289.9 },
+
+      { id: "gg5", name: "Tanqueray Royale 750ml", detail: "Garrafa", price: 225.0 },
       { id: "cg5", name: "Tanqueray Royale + Red Bull", detail: "Acompanha 4 gelos de coco, 4 copos e 4 Red Bull", price: 289.9 },
+
+      { id: "gg6", name: "Beefeater 750ml", detail: "Garrafa", price: 139.9 },
       { id: "cg6", name: "Beefeater + Red Bull", detail: "Acompanha 4 gelos de coco, 4 copos e 4 Red Bull", price: 190.0 }
     ]
   },
   {
-    tab: "Combos",
-    section: "Combo de Vodka",
+    tab: "DESTILADOS",
+    section: "Vodka",
     items: [
+      { id: "gv1", name: "Smirnoff 1L", detail: "Garrafa", price: 49.9 },
       { id: "cv1", name: "Smirnoff + Vibe 2L", detail: "Acompanha 4 gelos de coco, 4 copos e 1 energético 2 litros", price: 95.0 },
       { id: "cv2", name: "Smirnoff + Red Bull", detail: "Acompanha 4 gelos de coco, 4 copos e 4 Red Bull", price: 139.9 },
+
+      { id: "gv2", name: "Askov 1L", detail: "Garrafa", price: 40.0 },
       { id: "cv3", name: "Askov + Vibe 2L", detail: "Acompanha 4 gelos de coco, 4 copos e 1 energético 2 litros", price: 75.0 },
+
+      { id: "gv3", name: "Cîroc 750ml", detail: "Garrafa", price: 275.0 },
       { id: "cv4", name: "Cîroc + Red Bull", detail: "Acompanha 4 gelos de coco, 4 copos e 4 Red Bull", price: 330.0 }
     ]
   },
@@ -328,7 +361,7 @@ const TOUR_STEPS = [
   {
     selector: "#categoryTabs",
     title: "Grupos de bebidas",
-    text: "Arraste e toque nas abas para filtrar por Combos, Doses, Cervejas, Vinhos, Não Alcoólicos e muito mais."
+    text: "Arraste e toque nas abas para filtrar por Destilados, Doses, Cervejas, Vinhos, Não Alcoólicos e muito mais."
   },
   {
     selector: ".add-btn",
