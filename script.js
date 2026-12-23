@@ -85,7 +85,7 @@ const CATALOG = [
     ]
   },
   {
-    tab: "DESTILADOS",
+    tab: "Destilados",
     section: "Vodka",
     items: [
       { id: "gv1", name: "Smirnoff 1L", detail: "Garrafa", price: 49.9 },
