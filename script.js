@@ -38,7 +38,7 @@ const CATALOG = [
       { id: "cw3", name: "Red Label + Vibe 2L", detail: "Acompanha 4 gelos de coco, 4 copos e 1 energético 2 litros", price: 179.9 },
       { id: "cw4", name: "Red Label + Red Bull", detail: "Acompanha 4 gelos de coco, 4 copos e 4 Red Bull", price: 220.0 },
 
-      { id: "gw3", name: "Black Label 1L", detail: "Garrafa", price: 199.9 },
+      { id: "gw3", name: "Black Label 1L", detail: "Garrafa", price: 169.9 },
       { id: "cw5", name: "Black Label + Vibe 2L", detail: "Acompanha 4 gelos de coco, 4 copos e 1 energético 2 litros", price: 199.9 },
       { id: "cw6", name: "Black Label + Red Bull", detail: "Acompanha 4 gelos de coco, 4 copos e 4 Red Bull", price: 279.9 },
 
