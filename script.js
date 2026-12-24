@@ -27,7 +27,7 @@ const TABS = [
 const CATALOG = [
   // ---------- DESTILADOS ----------
   {
-    tab: "DESTILADOS",
+    tab: "Destilados",
     section: "Whisky",
     items: [
       { id: "gw1", name: "White Horse 1L", detail: "Garrafa", price: 110.0 },
@@ -62,7 +62,7 @@ const CATALOG = [
     ]
   },
   {
-    tab: "DESTILADOS",
+    tab: "Destilados",
     section: "Gin",
     items: [
       { id: "gg1", name: "Eternity 900ml", detail: "Garrafa", price: 39.9 },
