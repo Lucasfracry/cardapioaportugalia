@@ -69,7 +69,7 @@ const CATALOG = [
       { id: "cg1", name: "Eternity + Vibe ou Bally", detail: "Informe o energético nas observações", price: 80.0 },
 
       { id: "gg2", name: "Rocks 1L", detail: "Garrafa", price: 44.9 },
-      { id: "cg2", name: "Rocks + Vibe ou Bally", detail: "Informe o energético nas observações", price: 85.0 },
+      { id: "cg2", name: "Rocks + Vibe ou Bally", detail: "Informe o energético nas observações", price: 90.0 },
 
       { id: "gg3", name: "Tanqueray 750ml", detail: "Garrafa", price: 199.9 },
       { id: "cg3", name: "Tanqueray + Red Bull", detail: "Acompanha 4 gelos de coco, 4 copos e 4 Red Bull", price: 250.0 },
