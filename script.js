@@ -10,7 +10,7 @@ const TOUR_STORAGE_KEY = "adega_portugalia_tour_v1";
 // =========================================
 const TABS = [
   "Todos",
-  "DESTILADOS",
+  "Destilados",
   "Doses",
   "Cervejas",
   "Vinhos & Espumantes",
