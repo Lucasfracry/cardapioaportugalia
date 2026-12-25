@@ -142,8 +142,8 @@ const CATALOG = [
     tab: "Cervejas",
     section: "Fardos de Cerveja",
     items: [
-      { id: "cf1", name: "Skol 350ml", detail: "Fardo com 12 latas", price: 55.0 },
-      { id: "cf2", name: "Skol 269ml", detail: "Fardo com 15 latas", price: 55.0 },
+      { id: "cf1", name: "Skol 350ml", detail: "Fardo com 12 latas", price: 59.9 },
+      { id: "cf2", name: "Skol 269ml", detail: "Fardo com 15 latas", price: 59.9 },
       { id: "cf3", name: "Amstel 269ml", detail: "Fardo com 12 latas", price: 55.0 },
       { id: "cf4", name: "Heineken 350ml", detail: "Fardo com 12 latas", price: 89.9 },
       { id: "cf5", name: "Heineken 269ml", detail: "Fardo com 8 latas", price: 50.0 },
@@ -194,8 +194,8 @@ const CATALOG = [
     tab: "Cervejas",
     section: "Garrafas 600 ml",
     items: [
-      { id: "cs1", name: "Original 600 ml", price: 18.0 },
-      { id: "cs2", name: "Heineken 600 ml", price: 20.0 },
+      { id: "cs1", name: "Original 600 ml", price: 19.9 },
+      { id: "cs2", name: "Heineken 600 ml", price: 22.0 },
       { id: "cs3", name: "Stella Gold 600 ml", price: 22.9 },
       { id: "cs4", name: "Spaten 600 ml", price: 18.0 },
       { id: "cs5", name: "Corona 600 ml", price: 22.9 }
