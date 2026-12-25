@@ -345,7 +345,8 @@ const CATALOG = [
       { id: "ot1", name: "Xeque Mate 350ml", price: 20.0 },
       { id: "ot2", name: "Mascate 350ml", price: 22.9 },
       { id: "ot3", name: "Campari 998ml", price: 119.90 },
-      { id: "ot4", name: "Carvão para Churrasco 2kg", price: 23.0 }
+      { id: "ot4", name: "Carvão para Churrasco 2kg", price: 23.0 },
+      { id: "ot5", name: "Saco de Gelo 5Kg", price: 19.9 }
     ]
   }
 ];
