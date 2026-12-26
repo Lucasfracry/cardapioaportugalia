@@ -292,7 +292,9 @@ const CATALOG = [
     items: [
       { id: "ci1", name: "Marlboro Light", price: 25.0 },
       { id: "ci2", name: "Marlboro Blue Ice", price: 25.0 },
-      { id: "ci3", name: "Gudang Menta ou Tradicional", detail: "Informe o sabor nas observações", price: 45.0 }
+      { id: "ci3", name: "Rothmans Blue Global", price: 18.0 },
+      { id: "ci4", name: "Gudang Menta", price: 45.0 },
+      { id: "ci5", name: "Gudang Tradicional", price: 45.0 }
     ]
   },
   {
