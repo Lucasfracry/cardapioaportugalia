@@ -10,7 +10,7 @@ const TOUR_STORAGE_KEY = "adega_portugalia_tour_v1";
 // =========================================
 const ESGOTADOS = [
   "gg4",
-  "gg5", // também funciona usando o id
+  "cg4", // também funciona usando o id
 ];
 
 // =========================================
