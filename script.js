@@ -38,7 +38,7 @@ const CATALOG = [
     tab: "Destilados",
     section: "Whisky",
     items: [
-      { id: "gw1", name: "White Horse 1L", detail: "Garrafa", price: 110.0 },
+      { id: "gw1", name: "TESTE", detail: "Garrafa", price: 110.0 },
       { id: "cw1", name: "White Horse + Vibe 2L", detail: "Acompanha 4 gelos de coco, 4 copos e 1 energético 2 litros", price: 140.0 },
       { id: "cw2", name: "White Horse + Red Bull", detail: "Acompanha 4 gelos de coco, 4 copos e 4 Red Bull", price: 180.0 },
 
