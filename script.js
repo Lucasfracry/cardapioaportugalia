@@ -9,8 +9,9 @@ const TOUR_STORAGE_KEY = "adega_portugalia_tour_v1";
 // ITENS ESGOTADOS (só colocar o nome ou id aqui)
 // =========================================
 const ESGOTADOS = [
-  // "Black Label 1L",
-  // "Ziggy Uva",
+  "Black Label 1L",
+  "Ziggy Uva",
+  "gw2", // também funciona usando o id
 ];
 
 // =========================================
