@@ -268,25 +268,25 @@ const CATALOG = [
     tab: "Narguilé",
     section: "Essências Ziggy",
     items: [
-      { id: "es1", name: "Ziggy Uva", price: 16.9 },
-      { id: "es2", name: "Ziggy Chiclete", price: 16.9 },
-      { id: "es3", name: "Ziggy 7 Belo", price: 16.9 },
-      { id: "es4", name: "Ziggy Brasil", price: 16.9 },
-      { id: "es5", name: "Ziggy Yogurt", price: 16.9 },
-      { id: "es6", name: "Ziggy Cereja", price: 16.9 },
-      { id: "es7", name: "Ziggy Fresh66", price: 16.9 },
-      { id: "es8", name: "Ziggy Sorvete de Limão", price: 16.9 },
-      { id: "es9", name: "Ziggy Banana", price: 16.9 },
-      { id: "es10", name: "Ziggy Frutas Roxas", price: 16.9 },
-      { id: "es11", name: "Ziggy Menta", price: 16.9 },
-      { id: "es12", name: "Ziggy Fresh Lemon", price: 16.9 },
-      { id: "es13", name: "Ziggy Morango e Laranja", price: 16.9 },
-      { id: "es14", name: "Ziggy Melancia", price: 16.9 },
-      { id: "es15", name: "Ziggy Tropical", price: 16.9 },
-      { id: "es16", name: "Ziggy Duas Goiabas", price: 16.9 }
+      { id: "es1", name: "Ziggy Uva", price: 18.9 },
+      { id: "es2", name: "Ziggy Chiclete", price: 18.9 },
+      { id: "es3", name: "Ziggy 7 Belo", price: 18.9 },
+      { id: "es4", name: "Ziggy Brasil", price: 18.9 },
+      { id: "es5", name: "Ziggy Yogurt", price: 18.9 },
+      { id: "es6", name: "Ziggy Cereja", price: 18.9 },
+      { id: "es7", name: "Ziggy Fresh66", price: 18.9 },
+      { id: "es8", name: "Ziggy Sorvete de Limão", price: 18.9 },
+      { id: "es9", name: "Ziggy Banana", price: 18.9 },
+      { id: "es10", name: "Ziggy Frutas Roxas", price: 18.9 },
+      { id: "es11", name: "Ziggy Menta", price: 18.9 },
+      { id: "es12", name: "Ziggy Fresh Lemon", price: 18.9 },
+      { id: "es13", name: "Ziggy Morango e Laranja", price: 18.9 },
+      { id: "es14", name: "Ziggy Melancia", price: 18.9 },
+      { id: "es15", name: "Ziggy Tropical", price: 18.9 },
+      { id: "es16", name: "Ziggy Duas Goiabas", price: 18.9 }
     ]
   },
-  
+
   {
     tab: "Narguilé",
     section: "Carvão e Alumínio (Soltos)",
