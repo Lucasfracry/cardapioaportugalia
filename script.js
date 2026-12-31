@@ -6,6 +6,14 @@ const WHATSAPP_NUMBER = "5511977477557";
 const TOUR_STORAGE_KEY = "adega_portugalia_tour_v1";
 
 // =========================================
+// ITENS ESGOTADOS (só colocar o nome ou id aqui)
+// =========================================
+const ESGOTADOS = [
+  // "Black Label 1L",
+  // "Ziggy Uva",
+];
+
+// =========================================
 // DEFINIÇÃO DAS ABAS (NAVEGAÇÃO)
 // =========================================
 const TABS = [
@@ -346,14 +354,13 @@ const CATALOG = [
     items: [
       { id: "ot1", name: "Xeque Mate 350ml", price: 20.0 },
       { id: "ot2", name: "Mascate 350ml", price: 22.9 },
-      { id: "ot3", name: "Campari 998ml", price: 119.90 },
+      { id: "ot3", name: "Campari 998ml", price: 119.9 },
       { id: "ot4", name: "Carvão para Churrasco 2kg", price: 23.0 },
       { id: "ot5", name: "Saco de Gelo 5Kg", price: 19.9 },
       { id: "ot6", name: "Gelo de coco", price: 5.0 },
       { id: "ot7", name: "Gelo de melancia", price: 5.0 },
       { id: "ot8", name: "Gelo de Maracujá", price: 5.0 },
       { id: "ot9", name: "Gelo de Morango", price: 5.0 }
-
     ]
   }
 ];
@@ -443,6 +450,14 @@ function findItemById(id) {
   return null;
 }
 
+function isItemSoldOut(item) {
+  return ESGOTADOS.some(
+    (entry) =>
+      entry.trim().toLowerCase() === item.name.toLowerCase() ||
+      entry.trim().toLowerCase() === item.id.toLowerCase()
+  );
+}
+
 // =========================================
 // RENDERIZAÇÃO
 // =========================================
@@ -504,9 +519,10 @@ function renderMenu() {
 
     filteredItems.forEach((item) => {
       const currentQty = cart.get(item.id)?.qty || 0;
+      const isSoldOut = isItemSoldOut(item);
 
       const card = document.createElement("article");
-      card.className = "card";
+      card.className = `card ${isSoldOut ? "esgotado" : ""}`;
       card.innerHTML = `
         <div class="card-info">
           <div class="card-name">${item.name}</div>
@@ -515,15 +531,17 @@ function renderMenu() {
         </div>
         <div class="card-action">
           ${
-            currentQty > 0
-              ? `
-                <div class="inline-qty">
-                  <button type="button" data-action="dec" aria-label="Remover uma unidade">-</button>
-                  <span>${currentQty}</span>
-                  <button type="button" data-action="inc" aria-label="Adicionar uma unidade">+</button>
-                </div>
-              `
-              : `<button type="button" class="add-btn" data-action="add">+ Adicionar</button>`
+            isSoldOut
+              ? `<button type="button" class="add-btn" disabled>Indisponível</button>`
+              : currentQty > 0
+                ? `
+                  <div class="inline-qty">
+                    <button type="button" data-action="dec" aria-label="Remover uma unidade">-</button>
+                    <span>${currentQty}</span>
+                    <button type="button" data-action="inc" aria-label="Adicionar uma unidade">+</button>
+                  </div>
+                `
+                : `<button type="button" class="add-btn" data-action="add">+ Adicionar</button>`
           }
         </div>
       `;
@@ -532,9 +550,9 @@ function renderMenu() {
       const decBtn = card.querySelector('[data-action="dec"]');
       const incBtn = card.querySelector('[data-action="inc"]');
 
-      if (addBtn) addBtn.addEventListener("click", () => addToCart(item.id));
-      if (decBtn) decBtn.addEventListener("click", () => changeQty(item.id, -1));
-      if (incBtn) incBtn.addEventListener("click", () => changeQty(item.id, 1));
+      if (!isSoldOut && addBtn) addBtn.addEventListener("click", () => addToCart(item.id));
+      if (!isSoldOut && decBtn) decBtn.addEventListener("click", () => changeQty(item.id, -1));
+      if (!isSoldOut && incBtn) incBtn.addEventListener("click", () => changeQty(item.id, 1));
 
       gridEl.appendChild(card);
     });
@@ -596,7 +614,7 @@ function renderCartItems() {
 // =========================================
 function addToCart(itemId) {
   const result = findItemById(itemId);
-  if (!result) return;
+  if (!result || isItemSoldOut(result.item)) return;
 
   if (cart.has(itemId)) {
     cart.get(itemId).qty += 1;

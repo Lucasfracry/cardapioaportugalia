@@ -366,6 +366,40 @@ body {
   padding: 2.5rem 1rem;
 }
 
+/* =========================================
+   MARCA D'ÁGUA PARA ITEM ESGOTADO
+   ========================================= */
+.card.esgotado {
+  position: relative;
+  overflow: hidden;
+  opacity: 0.72;
+  filter: grayscale(0.6);
+  pointer-events: none; /* Impede clique e hover no card */
+}
+
+.card.esgotado::after {
+  content: "ESGOTADO";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-12deg);
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: rgba(214, 31, 38, 0.85);
+  border: 2px solid rgba(214, 31, 38, 0.75);
+  background: rgba(255, 255, 255, 0.78);
+  padding: 0.25rem 0.9rem;
+  border-radius: 8px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.card.esgotado .add-btn {
+  background: #8c8484;
+  cursor: not-allowed;
+}
+
 /* Botão flutuante do carrinho */
 .cart-float {
   position: fixed;
