@@ -11,7 +11,30 @@ const TOUR_STORAGE_KEY = "adega_portugalia_tour_v1";
 const ESGOTADOS = [
   "gg4",
   "dg2",
-  "cg4", // também funciona usando o id
+  "cg4",
+  "gg4",
+  "dg2",
+  "cg4",
+  // Essências Ziggy esgotadas
+  "es17", // Red Lemonade
+  "es18", // Frutas Amarelas
+  "es19", // Caju Tropical
+  "es20", // Abacaxi Tropical
+  "es21", // Açaí
+  "es22", // Coco
+  "es23", // Frutas Vermelhas
+  "es24", // Happy Berry
+  "es25", // Laranja
+  "es26", // Limão
+  "es27", // Maçã Verde
+  "es28", // Manga
+  "es29", // Maracujá
+  "es30", // Melão
+  "es31", // Morango
+  "es32", // Pêssego
+  "es33", // Tangerina
+  "es34" // Tutti-Frutti
+  //  // também funciona usando o id
 ];
 
 // =========================================
@@ -268,22 +291,45 @@ const CATALOG = [
     tab: "Narguilé",
     section: "Essências Ziggy",
     items: [
-      { id: "es1", name: "Ziggy Uva", price: 18.9 },
-      { id: "es2", name: "Ziggy Chiclete", price: 18.9 },
-      { id: "es3", name: "Ziggy 7 Belo", price: 18.9 },
-      { id: "es4", name: "Ziggy Brasil", price: 18.9 },
-      { id: "es5", name: "Ziggy Yogurt", price: 18.9 },
-      { id: "es6", name: "Ziggy Cereja", price: 18.9 },
-      { id: "es7", name: "Ziggy Fresh66", price: 18.9 },
-      { id: "es8", name: "Ziggy Sorvete de Limão", price: 18.9 },
-      { id: "es9", name: "Ziggy Banana", price: 18.9 },
-      { id: "es10", name: "Ziggy Frutas Roxas", price: 18.9 },
-      { id: "es11", name: "Ziggy Menta", price: 18.9 },
-      { id: "es12", name: "Ziggy Fresh Lemon", price: 18.9 },
-      { id: "es13", name: "Ziggy Morango e Laranja", price: 18.9 },
-      { id: "es14", name: "Ziggy Melancia", price: 18.9 },
-      { id: "es15", name: "Ziggy Tropical", price: 18.9 },
-      { id: "es16", name: "Ziggy Duas Goiabas", price: 18.9 }
+      // Disponíveis (da sua lista)
+      { id: "es1", name: "Ziggy Uva", price: 16.9 },
+      { id: "es2", name: "Ziggy Chiclete", price: 16.9 },
+      { id: "es3", name: "Ziggy 7 Belo", price: 16.9 },
+      { id: "es4", name: "Ziggy Brasil", price: 16.9 },
+      { id: "es5", name: "Ziggy Yogurt", price: 16.9 },
+      { id: "es6", name: "Ziggy Cereja", price: 16.9 },
+      { id: "es7", name: "Ziggy Fresh66", price: 16.9 },
+      { id: "es8", name: "Ziggy Sorvete de Limão", price: 16.9 },
+      { id: "es9", name: "Ziggy Banana", price: 16.9 },
+      { id: "es10", name: "Ziggy Frutas Roxas", price: 16.9 },
+      { id: "es11", name: "Ziggy Menta", price: 16.9 },
+      { id: "es12", name: "Ziggy Fresh Lemon", price: 16.9 },
+      { id: "es13", name: "Ziggy Morango e Laranja", price: 16.9 },
+      { id: "es14", name: "Ziggy Melancia", price: 16.9 },
+      { id: "es15", name: "Ziggy Tropical", price: 16.9 },
+      { id: "es16", name: "Ziggy Duas Goiabas", price: 16.9 },
+
+      // Esgotadas (estavam no catálogo antigo)
+      { id: "es17", name: "Ziggy Red Lemonade", price: 16.9 },
+      { id: "es18", name: "Ziggy Frutas Amarelas", price: 16.9 },
+      { id: "es19", name: "Ziggy Caju Tropical", price: 16.9 },
+
+      // Demais sabores da linha (esgotados)
+      { id: "es20", name: "Ziggy Abacaxi Tropical", price: 16.9 },
+      { id: "es21", name: "Ziggy Açaí", price: 16.9 },
+      { id: "es22", name: "Ziggy Coco", price: 16.9 },
+      { id: "es23", name: "Ziggy Frutas Vermelhas", price: 16.9 },
+      { id: "es24", name: "Ziggy Happy Berry", price: 16.9 },
+      { id: "es25", name: "Ziggy Laranja", price: 16.9 },
+      { id: "es26", name: "Ziggy Limão", price: 16.9 },
+      { id: "es27", name: "Ziggy Maçã Verde", price: 16.9 },
+      { id: "es28", name: "Ziggy Manga", price: 16.9 },
+      { id: "es29", name: "Ziggy Maracujá", price: 16.9 },
+      { id: "es30", name: "Ziggy Melão", price: 16.9 },
+      { id: "es31", name: "Ziggy Morango", price: 16.9 },
+      { id: "es32", name: "Ziggy Pêssego", price: 16.9 },
+      { id: "es33", name: "Ziggy Tangerina", price: 16.9 },
+      { id: "es34", name: "Ziggy Tutti-Frutti", price: 16.9 }
     ]
   },
 
